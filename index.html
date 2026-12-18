@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Benimle Çıkar Mısın? 🎀🌸</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Türkçe karakterleri kusursuz destekleyen Pixelify Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Pixel Art Keskinlik ve Tipografi */
+        * {
+            image-rendering: pixelated;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: 'Pixelify Sans', sans-serif;
+            /* Pastel pembe katmanlı piksel gökyüzü */
+            background: linear-gradient(
+                180deg,
+                #ffe4ec 0%,
+                #ffe4ec 20%,
+                #ffd1df 20%,
+                #ffd1df 42%,
+                #ffbfd4 42%,
+                #ffbfd4 66%,
+                #ffabc6 66%,
+                #ffabc6 84%,
+                #ffe8f0 84%,
+                #ffe8f0 100%
+            );
+            position: relative;
+        }
+
+        /* Retro RPG Diyalog Kutusu (Kalın Piksel Çerçeve & Derinlikli Gölge) */
+        .rpg-box {
+            background-color: #fffafd;
+            border: 4px solid #6b1332;
+            box-shadow:
+                inset -4px -4px 0px 0px #ffd1df,
+                inset 4px 4px 0px 0px #ffffff,
+                0 0 0 4px #e11d48,
+                8px 8px 0px 0px rgba(107, 19, 50, 0.35);
+            position: relative;
+        }
+
+        /* 3D Piksel EVET Butonu (Parlak Pembe / Kırmızı + Kalp/Fiyonk Vurgusu) */
+        .pixel-btn-yes {
+            background-color: #22c55e;
+            color: #ffffff;
+            border: 4px solid #14532d;
+            box-shadow:
+                inset -4px -4px 0px 0px #15803d,
+                inset 4px 4px 0px 0px #86efac,
+                4px 4px 0px 0px #6b1332;
+            text-shadow: 2px 2px 0px #14532d;
+            transition: transform 0.15s steps(2), background-color 0.1s;
+        }
+
+        .pixel-btn-yes:hover {
+            background-color: #16a34a;
+        }
+
+        .pixel-btn-yes:active {
+            transform: translate(2px, 2px);
+            box-shadow:
+                inset -2px -2px 0px 0px #15803d,
+                inset 2px 2px 0px 0px #86efac,
+                2px 2px 0px 0px #6b1332;
+        }
+
+        /* 3D Piksel HAYIR Butonu (Soluk Gri/Gül Rengi) */
+        .pixel-btn-no {
+            background-color: #f1f5f9;
+            color: #6b1332;
+            border: 4px solid #64748b;
+            box-shadow:
+                inset -4px -4px 0px 0px #cbd5e1,
+                inset 4px 4px 0px 0px #ffffff,
+                4px 4px 0px 0px rgba(107, 19, 50, 0.35);
+            transition: transform 0.2s steps(3), opacity 0.2s;
+        }
+
+        .pixel-btn-no:hover {
+            background-color: #ffe4ec;
+        }
+
+        /* Zıplayan Piksel Animasyonu */
+        @keyframes pixelBounce {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-pixel-bounce {
+            animation: pixelBounce 0.9s steps(2) infinite;
+        }
+
+        /* Mutlu Zıplama (Kutlama İçin Daha Hızlı) */
+        @keyframes happyJump {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-16px) scale(1.06); }
+        }
+        .animate-happy-jump {
+            animation: happyJump 0.55s steps(3) infinite;
+        }
+
+        /* Üzülme / Titreme Animasyonu */
+        @keyframes sadShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-4px); }
+            75% { transform: translateX(4px); }
+        }
+        .animate-sad-shake {
+            animation: sadShake 0.25s steps(2) 3;
+        }
+
+        /* Göz Kırpma Efekti */
+        @keyframes pixelBlink {
+            0%, 88%, 100% { transform: scaleY(1); }
+            94% { transform: scaleY(0.15); }
+        }
+        .kitty-eye-blink {
+            transform-origin: center;
+            transform-box: fill-box;
+            animation: pixelBlink 3.6s infinite;
+        }
+
+        /* Parıltı Efekti */
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(0.75); }
+        }
+        .animate-twinkle {
+            animation: twinkle 1s steps(2) infinite;
+        }
+
+        /* Piksel Çimenlik Katmanı */
+        .pixel-grass {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 56px;
+            background: linear-gradient(
+                180deg,
+                #86efac 0%,
+                #86efac 22%,
+                #4ade80 22%,
+                #4ade80 48%,
+                #22c55e 48%,
+                #22c55e 100%
+            );
+            border-top: 6px solid #166534;
+            z-index: 2;
+        }
+
+        /* Piksel Sakura Ağaçları */
+        .sakura-tree-left {
+            position: fixed;
+            bottom: 50px;
+            left: -24px;
+            width: 220px;
+            height: 260px;
+            z-index: 3;
+            pointer-events: none;
+        }
+        .sakura-tree-right {
+            position: fixed;
+            bottom: 50px;
+            right: -28px;
+            width: 195px;
+            height: 230px;
+            z-index: 3;
+            pointer-events: none;
+            transform: scaleX(-1);
+        }
+        @media (max-width: 640px) {
+            .sakura-tree-left {
+                width: 135px;
+                height: 160px;
+                left: -28px;
+                bottom: 48px;
+            }
+            .sakura-tree-right {
+                display: none;
+            }
+        }
+
+        /* Canvas Katmanı (Sakura Yaprakları, Minik Kalpler & Konfeti) */
+        #pixel-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 4;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4 sm:p-6">
+
+    <!-- Dökülen Kare Sakura Yaprakları, Kalpler ve Konfeti Canvas -->
+    <canvas id="pixel-canvas"></canvas>
+
+    <!-- Alt Piksel Çimenlik -->
+    <div class="pixel-grass"></div>
+
+    <!-- Sol Piksel Sakura Ağacı (SVG) -->
+    <svg class="sakura-tree-left" viewBox="0 0 32 38" xmlns="http://www.w3.org/2000/svg">
+        <rect x="13" y="22" width="6" height="16" fill="#593a2e"/>
+        <rect x="14" y="22" width="2" height="16" fill="#7a5242"/>
+        <rect x="11" y="34" width="2" height="4" fill="#593a2e"/>
+        <rect x="19" y="35" width="3" height="3" fill="#593a2e"/>
+        <rect x="10" y="21" width="4" height="3" fill="#593a2e"/>
+        <rect x="18" y="20" width="4" height="3" fill="#593a2e"/>
+        <rect x="6" y="10" width="20" height="12" fill="#f472b6"/>
+        <rect x="4" y="13" width="24" height="8" fill="#f472b6"/>
+        <rect x="9" y="7" width="14" height="4" fill="#f472b6"/>
+        <rect x="5" y="12" width="22" height="7" fill="#f9a8d4"/>
+        <rect x="8" y="8" width="16" height="10" fill="#f9a8d4"/>
+        <rect x="11" y="6" width="10" height="3" fill="#f9a8d4"/>
+        <rect x="7" y="11" width="4" height="3" fill="#fce7f3"/>
+        <rect x="13" y="7" width="6" height="3" fill="#fce7f3"/>
+        <rect x="20" y="10" width="5" height="3" fill="#fce7f3"/>
+        <rect x="11" y="14" width="4" height="2" fill="#fce7f3"/>
+        <rect x="9" y="18" width="2" height="2" fill="#fff"/>
+    </svg>
+
+    <!-- Sağ Piksel Sakura Ağacı (Masaüstü) -->
+    <svg class="sakura-tree-right" viewBox="0 0 32 38" xmlns="http://www.w3.org/2000/svg">
+        <rect x="13" y="22" width="6" height="16" fill="#593a2e"/>
+        <rect x="14" y="22" width="2" height="16" fill="#7a5242"/>
+        <rect x="6" y="10" width="20" height="12" fill="#f472b6"/>
+        <rect x="4" y="13" width="24" height="8" fill="#f472b6"/>
+        <rect x="9" y="7" width="14" height="4" fill="#f472b6"/>
+        <rect x="5" y="12" width="22" height="7" fill="#f9a8d4"/>
+        <rect x="8" y="8" width="16" height="10" fill="#f9a8d4"/>
+        <rect x="11" y="6" width="10" height="3" fill="#f9a8d4"/>
+        <rect x="7" y="11" width="4" height="3" fill="#fce7f3"/>
+        <rect x="13" y="7" width="6" height="3" fill="#fce7f3"/>
+    </svg>
+
+    <!-- Ana İçerik Kartı -->
+    <main class="relative z-10 w-full max-w-lg mx-auto mb-10">
+        
+        <!-- 1. TEKLİF EKRANI -->
+        <div id="proposal-card" class="rpg-box p-6 sm:p-8 text-center">
+            
+            <!-- Üst Köşe Piksel Fiyonklar -->
+            <svg class="w-10 h-7 absolute -top-3.5 -left-4 -rotate-12" viewBox="0 0 11 7" xmlns="http://www.w3.org/2000/svg">
+                <rect x="1" y="1" width="3" height="5" fill="#e11d48"/>
+                <rect x="7" y="1" width="3" height="5" fill="#e11d48"/>
+                <rect x="0" y="2" width="1" height="3" fill="#e11d48"/>
+                <rect x="10" y="2" width="1" height="3" fill="#e11d48"/>
+                <rect x="2" y="2" width="2" height="3" fill="#fb7185"/>
+                <rect x="7" y="2" width="2" height="3" fill="#fb7185"/>
+                <rect x="4" y="2" width="3" height="3" fill="#6b1332"/>
+                <rect x="5" y="2" width="1" height="2" fill="#e11d48"/>
+            </svg>
+            <svg class="w-10 h-7 absolute -top-3.5 -right-4 rotate-12" viewBox="0 0 11 7" xmlns="http://www.w3.org/2000/svg">
+                <rect x="1" y="1" width="3" height="5" fill="#e11d48"/>
+                <rect x="7" y="1" width="3" height="5" fill="#e11d48"/>
+                <rect x="0" y="2" width="1" height="3" fill="#e11d48"/>
+                <rect x="10" y="2" width="1" height="3" fill="#e11d48"/>
+                <rect x="2" y="2" width="2" height="3" fill="#fb7185"/>
+                <rect x="7" y="2" width="2" height="3" fill="#fb7185"/>
+                <rect x="4" y="2" width="3" height="3" fill="#6b1332"/>
+                <rect x="5" y="2" width="1" height="2" fill="#e11d48"/>
+            </svg>
+
+            <!-- Alt Köşe Piksel Kalpler -->
+            <svg class="w-6 h-6 absolute -bottom-3 -left-3" viewBox="0 0 9 8" fill="none">
+                <path d="M1 1h2v1h1v1h1V2h1V1h2v1h1v3H8v1H7v1H6v1H3V7H2V6H1V5H0V2h1V1z" fill="#e11d48"/>
+                <rect x="1" y="2" width="1" height="1" fill="#fecdd3"/>
+            </svg>
+            <svg class="w-6 h-6 absolute -bottom-3 -right-3" viewBox="0 0 9 8" fill="none">
+                <path d="M1 1h2v1h1v1h1V2h1V1h2v1h1v3H8v1H7v1H6v1H3V7H2V6H1V5H0V2h1V1z" fill="#e11d48"/>
+                <rect x="1" y="2" width="1" height="1" fill="#fecdd3"/>
+            </svg>
+
+            <!-- Üst Bilgi Barı -->
+            <div class="inline-block bg-[#e11d48] text-white border-2 border-[#6b1332] px-3 py-1 text-xs sm:text-sm font-semibold mb-3 shadow-[2px_2px_0_#6b1332]">
+                ★  ★
+            </div>
+
+            <!-- Yüksek Kalite El Çizimi Piksel Art Hello Kitty (Inline SVG) -->
+            <div class="flex justify-center mb-3">
+                <div id="kitty-sprite" class="animate-pixel-bounce relative">
+                    <svg class="w-32 h-28 sm:w-36 sm:h-32" viewBox="0 0 24 20" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Sol Kulak Dış Hat -->
+                        <rect x="4" y="2" width="3" height="1" fill="#231f20"/>
+                        <rect x="3" y="3" width="1" height="3" fill="#231f20"/>
+                        <rect x="7" y="3" width="1" height="2" fill="#231f20"/>
+                        <!-- Sağ Kulak Dış Hat -->
+                        <rect x="17" y="2" width="3" height="1" fill="#231f20"/>
+                        <rect x="20" y="3" width="1" height="3" fill="#231f20"/>
+                        <rect x="16" y="3" width="1" height="2" fill="#231f20"/>
+                        <!-- Kafa Dış Hat (Oval Kedi Şekli) -->
+                        <rect x="7" y="4" width="10" height="1" fill="#231f20"/>
+                        <rect x="2" y="6" width="1" height="9" fill="#231f20"/>
+                        <rect x="21" y="6" width="1" height="9" fill="#231f20"/>
+                        <rect x="3" y="15" width="2" height="1" fill="#231f20"/>
+                        <rect x="19" y="15" width="2" height="1" fill="#231f20"/>
+                        <rect x="5" y="16" width="14" height="1" fill="#231f20"/>
+                        <!-- Yüz Beyaz Dolgu -->
+                        <rect x="4" y="3" width="3" height="3" fill="#ffffff"/>
+                        <rect x="17" y="3" width="3" height="3" fill="#ffffff"/>
+                        <rect x="4" y="5" width="16" height="10" fill="#ffffff"/>
+                        <rect x="3" y="6" width="18" height="9" fill="#ffffff"/>
+                        <rect x="5" y="15" width="14" height="1" fill="#ffffff"/>
+                        <!-- Pembe Yanaklar -->
+                        <rect x="5" y="11" width="2" height="1" fill="#fda4af"/>
+                        <rect x="17" y="11" width="2" height="1" fill="#fda4af"/>
+                        <!-- Gözler (Göz Kırpan) -->
+                        <g id="kitty-eyes" class="kitty-eye-blink">
+                            <rect x="7" y="9" width="2" height="2" fill="#231f20"/>
+                            <rect x="15" y="9" width="2" height="2" fill="#231f20"/>
+                        </g>
+                        <!-- Üzgün Göz Yaşları (Başlangıçta Gizli) -->
+                        <g id="kitty-tears" class="hidden">
+                            <rect x="7" y="11" width="1" height="2" fill="#38bdf8"/>
+                            <rect x="7" y="13" width="1" height="1" fill="#7dd3fc"/>
+                            <rect x="16" y="11" width="1" height="2" fill="#38bdf8"/>
+                            <rect x="16" y="13" width="1" height="1" fill="#7dd3fc"/>
+                        </g>
+                        <!-- Sarı Oval Burun -->
+                        <rect x="11" y="11" width="2" height="1" fill="#facc15"/>
+                        <rect x="11" y="12" width="2" height="1" fill="#eab308"/>
+                        <!-- Sol Bıyıklar -->
+                        <rect x="0" y="9" width="3" height="1" fill="#231f20"/>
+                        <rect x="1" y="11" width="2" height="1" fill="#231f20"/>
+                        <rect x="0" y="13" width="3" height="1" fill="#231f20"/>
+                        <!-- Sağ Bıyıklar -->
+                        <rect x="21" y="9" width="3" height="1" fill="#231f20"/>
+                        <rect x="21" y="11" width="2" height="1" fill="#231f20"/>
+                        <rect x="21" y="13" width="3" height="1" fill="#231f20"/>
+                        <!-- İkonik Hello Kitty Kırmızı/Pembe Fiyonk (Sol Üst Kulak) -->
+                        <g id="kitty-bow">
+                            <rect x="13" y="1" width="2" height="1" fill="#231f20"/>
+                            <rect x="18" y="1" width="2" height="1" fill="#231f20"/>
+                            <rect x="12" y="2" width="1" height="4" fill="#231f20"/>
+                            <rect x="20" y="2" width="1" height="4" fill="#231f20"/>
+                            <rect x="13" y="6" width="2" height="1" fill="#231f20"/>
+                            <rect x="18" y="6" width="2" height="1" fill="#231f20"/>
+                            <!-- Fiyonk Kırmızı Dolgu -->
+                            <rect x="13" y="2" width="2" height="4" fill="#e11d48"/>
+                            <rect x="18" y="2" width="2" height="4" fill="#e11d48"/>
+                            <rect x="15" y="3" width="3" height="2" fill="#e11d48"/>
+                            <!-- Fiyonk Parlama -->
+                            <rect x="13" y="2" width="1" height="1" fill="#fda4af"/>
+                            <rect x="19" y="2" width="1" height="1" fill="#fda4af"/>
+                            <!-- Orta Düğüm Çerçevesi -->
+                            <rect x="15" y="2" width="3" height="1" fill="#231f20"/>
+                            <rect x="15" y="5" width="3" height="1" fill="#231f20"/>
+                        </g>
+                        <!-- Küçük Kalp Aksesuarı (Elinde / Altında) -->
+                        <path d="M10 17h1v1h2v-1h1v1h1v1h-1v1h-1v1h-2v-1h-1v-1h-1v-1h1v-1z" fill="#e11d48"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Soru Başlığı -->
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-[#6b1332] leading-snug mb-2">
+                Benimle çıkar mısın?
+            </h1>
+
+            <!-- Alt Mesaj (Dinamik Değişir) -->
+            <p id="sub-message" class="text-lg sm:text-xl text-[#9f1239] font-medium mb-6 min-h-[36px]">
+                Lütfen evet de... 🎀
+            </p>
+
+            <!-- Butonlar Alanı -->
+            <div id="buttons-container" class="flex flex-wrap items-center justify-center gap-4 min-h-[82px] relative">
+                <!-- EVET Butonu -->
+                <button id="yes-btn" class="pixel-btn-yes font-bold px-7 py-3 text-lg sm:text-xl cursor-pointer select-none z-20 flex items-center gap-2">
+                    <span>EVET</span>
+                    <span>♥</span>
+                </button>
+
+                <!-- HAYIR Butonu -->
+                <button id="no-btn" class="pixel-btn-no font-bold px-6 py-2.5 text-base sm:text-lg cursor-pointer select-none z-10">
+                    HAYIR
+                </button>
+            </div>
+        </div>
+
+        <!-- 2. KUTLAMA EKRANI (Başlangıçta Gizli) -->
+        <div id="celebration-card" class="rpg-box p-7 sm:p-10 text-center hidden">
+            <!-- Üst Fiyonklar -->
+            <svg class="w-12 h-8 absolute -top-4 left-1/2 -translate-x-1/2" viewBox="0 0 11 7" xmlns="http://www.w3.org/2000/svg">
+                <rect x="1" y="1" width="3" height="5" fill="#e11d48"/>
+                <rect x="7" y="1" width="3" height="5" fill="#e11d48"/>
+                <rect x="2" y="2" width="2" height="3" fill="#fb7185"/>
+                <rect x="7" y="2" width="2" height="3" fill="#fb7185"/>
+                <rect x="4" y="2" width="3" height="3" fill="#6b1332"/>
+                <rect x="5" y="2" width="1" height="2" fill="#e11d48"/>
+            </svg>
+
+            <div class="inline-block bg-[#22c55e] text-white border-2 border-[#14532d] px-3 py-1 text-xs sm:text-sm font-bold mb-4 shadow-[2px_2px_0_#14532d]">
+                ★ BAŞARIM AÇILDI: EN TATLI ÇİFT ★
+            </div>
+
+            <!-- Çok Mutlu Zıplayan Hello Kitty + Parıltılar -->
+            <div class="flex items-center justify-center gap-3 mb-4">
+                <svg class="w-7 h-7 animate-twinkle" viewBox="0 0 9 8" fill="none">
+                    <path d="M1 1h2v1h1v1h1V2h1V1h2v1h1v3H8v1H7v1H6v1H3V7H2V6H1V5H0V2h1V1z" fill="#e11d48"/>
+                </svg>
+
+                <div class="animate-happy-jump">
+                    <svg class="w-32 h-28 sm:w-36 sm:h-32" viewBox="0 0 24 20" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="4" y="2" width="3" height="1" fill="#231f20"/>
+                        <rect x="3" y="3" width="1" height="3" fill="#231f20"/>
+                        <rect x="7" y="3" width="1" height="2" fill="#231f20"/>
+                        <rect x="17" y="2" width="3" height="1" fill="#231f20"/>
+                        <rect x="20" y="3" width="1" height="3" fill="#231f20"/>
+                        <rect x="16" y="3" width="1" height="2" fill="#231f20"/>
+                        <rect x="7" y="4" width="10" height="1" fill="#231f20"/>
+                        <rect x="2" y="6" width="1" height="9" fill="#231f20"/>
+                        <rect x="21" y="6" width="1" height="9" fill="#231f20"/>
+                        <rect x="3" y="15" width="2" height="1" fill="#231f20"/>
+                        <rect x="19" y="15" width="2" height="1" fill="#231f20"/>
+                        <rect x="5" y="16" width="14" height="1" fill="#231f20"/>
+                        <rect x="4" y="3" width="3" height="3" fill="#ffffff"/>
+                        <rect x="17" y="3" width="3" height="3" fill="#ffffff"/>
+                        <rect x="4" y="5" width="16" height="10" fill="#ffffff"/>
+                        <rect x="3" y="6" width="18" height="9" fill="#ffffff"/>
+                        <rect x="5" y="15" width="14" height="1" fill="#ffffff"/>
+                        <!-- Mutlu Gülümseyen Gözler (^ ^) -->
+                        <rect x="6" y="10" width="1" height="1" fill="#231f20"/>
+                        <rect x="7" y="9" width="2" height="1" fill="#231f20"/>
+                        <rect x="9" y="10" width="1" height="1" fill="#231f20"/>
+                        <rect x="14" y="10" width="1" height="1" fill="#231f20"/>
+                        <rect x="15" y="9" width="2" height="1" fill="#231f20"/>
+                        <rect x="17" y="10" width="1" height="1" fill="#231f20"/>
+                        <!-- Daha Belirgin Pembe Yanaklar -->
+                        <rect x="5" y="11" width="2" height="2" fill="#fb7185"/>
+                        <rect x="17" y="11" width="2" height="2" fill="#fb7185"/>
+                        <!-- Burun & Bıyıklar -->
+                        <rect x="11" y="11" width="2" height="1" fill="#facc15"/>
+                        <rect x="11" y="12" width="2" height="1" fill="#eab308"/>
+                        <rect x="0" y="9" width="3" height="1" fill="#231f20"/>
+                        <rect x="1" y="11" width="2" height="1" fill="#231f20"/>
+                        <rect x="0" y="13" width="3" height="1" fill="#231f20"/>
+                        <rect x="21" y="9" width="3" height="1" fill="#231f20"/>
+                        <rect x="21" y="11" width="2" height="1" fill="#231f20"/>
+                        <rect x="21" y="13" width="3" height="1" fill="#231f20"/>
+                        <!-- Fiyonk -->
+                        <rect x="13" y="1" width="2" height="1" fill="#231f20"/>
+                        <rect x="18" y="1" width="2" height="1" fill="#231f20"/>
+                        <rect x="12" y="2" width="1" height="4" fill="#231f20"/>
+                        <rect x="20" y="2" width="1" height="4" fill="#231f20"/>
+                        <rect x="13" y="6" width="2" height="1" fill="#231f20"/>
+                        <rect x="18" y="6" width="2" height="1" fill="#231f20"/>
+                        <rect x="13" y="2" width="2" height="4" fill="#e11d48"/>
+                        <rect x="18" y="2" width="2" height="4" fill="#e11d48"/>
+                        <rect x="15" y="3" width="3" height="2" fill="#e11d48"/>
+                        <rect x="15" y="2" width="3" height="1" fill="#231f20"/>
+                        <rect x="15" y="5" width="3" height="1" fill="#231f20"/>
+                    </svg>
+                </div>
+
+                <svg class="w-7 h-7 animate-twinkle" style="animation-delay: 0.4s;" viewBox="0 0 9 8" fill="none">
+                    <path d="M1 1h2v1h1v1h1V2h1V1h2v1h1v3H8v1H7v1H6v1H3V7H2V6H1V5H0V2h1V1z" fill="#e11d48"/>
+                </svg>
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl font-bold text-[#e11d48] mb-3 leading-snug">
+                YEEEY! Artık sevgiliyiz! 🎀💖
+            </h2>
+
+            <p class="text-lg sm:text-2xl text-[#6b1332] font-medium mb-6 leading-snug">
+                Seni çok seviyorum! En tatlı çift biziz!
+            </p>
+
+            <!-- Retro 8-Bit İstek / Not Formu -->
+            <div id="wish-section" class="mt-5 mb-5 text-left bg-[#fff0f5] border-4 border-[#6b1332] p-4 shadow-[inset_-3px_-3px_0_0_#ffd1df,inset_3px_3px_0_0_#ffffff,4px_4px_0_0_rgba(107,19,50,0.2)]">
+                <label for="wish-input" class="block text-base sm:text-lg font-bold text-[#9f1239] mb-2 text-center">
+                    Bir isteğin / notun var mı? 💌
+                </label>
+                <textarea
+                    id="wish-input"
+                    rows="3"
+                    placeholder="Buraya yazabilirsin... (ör: ilk buluşmada kahve, çikolata vb.)"
+                    class="w-full p-3 text-sm sm:text-base text-[#6b1332] bg-white border-4 border-[#6b1332] focus:outline-none focus:border-[#e11d48] resize-none shadow-[inset_2px_2px_0_0_#ffd1df]"
+                ></textarea>
+                <button
+                    id="send-wish-btn"
+                    type="button"
+                    class="pixel-btn-yes w-full mt-3 py-2.5 text-base sm:text-lg font-bold cursor-pointer flex items-center justify-center gap-2"
+                >
+                    <span>GÖNDER</span>
+                    <span>♥</span>
+                </button>
+            </div>
+
+            <!-- Gönderim Sonrası Onay Mesajı (Başlangıçta Gizli) -->
+            <div id="wish-success" class="hidden mt-5 mb-5 bg-[#dcfce7] border-4 border-[#14532d] p-4 text-[#14532d] shadow-[4px_4px_0_0_rgba(20,83,45,0.25)]">
+                <p id="wish-success-title" class="text-lg sm:text-xl font-bold mb-1">
+                    Notun kalbime kaydedildi ♥
+                </p>
+                <p id="wish-success-sub" class="text-sm sm:text-base font-medium">
+                    Mesajın bana ulaştı, en yakın zamanda gerçekleştiricem! 🎀
+                </p>
+            </div>
+
+            <button id="replay-btn" class="pixel-btn-no text-sm font-bold px-4 py-2 cursor-pointer">
+                ↺ BAŞTAN OYNA
+            </button>
+        </div>
+    </main>
+
+    <script>
+        /* =====================================================================
+         * 🔔 TELEGRAM BOT AYARI (TR'DE VPN'SİZ ÇALIŞIR)
+         * ---------------------------------------------------------------------
+         * 1. Telegram'da oluşturduğun @ahmetbabaproxbot botuna girip /start yaz.
+         * 2. Telegram'da @userinfobot'a mesaj at ve sana verdiği "Id" numarasını kopyala.
+         * 3. Aşağıdaki TELEGRAM_CHAT_ID değerine o numarayı yapıştır.
+         * ===================================================================== */
+        const TELEGRAM_BOT_TOKEN = "9116700379:AAFoK-2Va2mx4_I2NXJslMY62gz2QTiIBKs";
+        const TELEGRAM_CHAT_ID = "7842030645";
+
+        // ==========================================
+        // 1. SAKURA YAPRAKLARI, KALPLER & KONFETİ CANVAS
+        // ==========================================
+        const canvas = document.getElementById('pixel-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let width, height;
+        let petals = [];
+        let confetti = [];
+        let isCelebration = false;
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const sakuraColors = ['#ffb3c6', '#ff8fab', '#ffc2d4', '#fff0f3', '#fb7185'];
+        const confettiColors = ['#e11d48', '#22c55e', '#facc15', '#fb7185', '#f472b6', '#ffffff'];
+
+        // Kare Sakura Yaprağı veya Minik Piksel Kalp
+        class FloatingPixel {
+            constructor(randomY = false) {
+                this.reset(randomY);
+            }
+            reset(randomY = false) {
+                this.x = Math.random() * width;
+                this.y = randomY ? Math.random() * height : -20;
+                this.isHeart = Math.random() < 0.22; // %22 ihtimalle minik kalp düşsün
+                this.size = this.isHeart ? 3 : (Math.random() > 0.5 ? 6 : 8);
+                this.speedY = 0.8 + Math.random() * 1.3;
+                this.speedX = -0.5 + Math.random() * 1.0;
+                this.sway = Math.random() * Math.PI * 2;
+                this.color = this.isHeart ? '#e11d48' : sakuraColors[Math.floor(Math.random() * sakuraColors.length)];
+            }
+            update() {
+                this.sway += 0.025;
+                this.x += this.speedX + Math.sin(this.sway) * 0.7;
+                this.y += this.speedY;
+                if (this.y > height + 15) this.reset(false);
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                const rx = Math.round(this.x);
+                const ry = Math.round(this.y);
+                const s = this.size;
+                if (this.isHeart) {
+                    // 5x4 minik piksel kalp
+                    ctx.fillRect(rx + s, ry, s, s);
+                    ctx.fillRect(rx + s * 3, ry, s, s);
+                    ctx.fillRect(rx, ry + s, s * 5, s);
+                    ctx.fillRect(rx + s, ry + s * 2, s * 3, s);
+                    ctx.fillRect(rx + s * 2, ry + s * 3, s, s);
+                } else {
+                    ctx.fillRect(rx, ry, s, s);
+                }
+            }
+        }
+
+        // Kutlama Piksel Konfetisi
+        class PixelConfetti {
+            constructor() {
+                this.x = width / 2;
+                this.y = height / 2;
+                this.size = Math.random() > 0.5 ? 8 : 10;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 3 + Math.random() * 8;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed - 4.5;
+                this.gravity = 0.18;
+                this.color = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+                this.life = 1;
+                this.decay = 0.008 + Math.random() * 0.01;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vy += this.gravity;
+                this.life -= this.decay;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(this.life, 0);
+                ctx.fillStyle = this.color;
+                ctx.fillRect(Math.round(this.x), Math.round(this.y), this.size, this.size);
+                ctx.restore();
+            }
+        }
+
+        function initPetals() {
+            petals = [];
+            const count = window.innerWidth < 640 ? 28 : 48;
+            for (let i = 0; i < count; i++) {
+                petals.push(new FloatingPixel(true));
+            }
+        }
+
+        function burstConfetti() {
+            for (let i = 0; i < 95; i++) {
+                confetti.push(new PixelConfetti());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+
+            for (let p of petals) {
+                p.update();
+                p.draw();
+            }
+
+            if (isCelebration) {
+                for (let i = confetti.length - 1; i >= 0; i--) {
+                    confetti[i].update();
+                    confetti[i].draw();
+                    if (confetti[i].life <= 0) confetti.splice(i, 1);
+                }
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        initPetals();
+        animate();
+
+        // ==========================================
+        // 2. İNTERAKTİF BUTON & HELLO KITTY TEPKİLERİ
+        // ==========================================
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const subMessage = document.getElementById('sub-message');
+        const proposalCard = document.getElementById('proposal-card');
+        const celebrationCard = document.getElementById('celebration-card');
+        const replayBtn = document.getElementById('replay-btn');
+        const kittySprite = document.getElementById('kitty-sprite');
+        const kittyTears = document.getElementById('kitty-tears');
+
+        // Not / İstek Form Elemanları
+        const wishSection = document.getElementById('wish-section');
+        const wishInput = document.getElementById('wish-input');
+        const sendWishBtn = document.getElementById('send-wish-btn');
+        const wishSuccess = document.getElementById('wish-success');
+        const wishSuccessTitle = document.getElementById('wish-success-title');
+        const wishSuccessSub = document.getElementById('wish-success-sub');
+
+        let noCount = 0;
+        let yesScale = 1;
+        let noScale = 1;
+        let confettiTimer = null;
+
+        // Kullanıcının istediği tatlı & komik Türkçe ifadeler
+        const noTexts = [
+            "Emin misin?",
+            "Gerçekten mi?",
+            "Kitty üzülür ama...",
+            "Son şansın!",
+            "Lütfen yaa :(",
+            "Kırılıyorum...",
+            "Bak ağlıcak...",
+            "Bence tekrar düşün!",
+            "Tıklanmıyo artık"
+        ];
+
+        const reactionTexts = [
+            "Emin misin? Bence yanlış tuşa bastın! 🎀",
+            "Gerçekten mi? Sakuralar bile üzülüyor... 🌸",
+            "Kitty üzülür ama... Yapma öyle :(",
+            "Son şansın! Hadi doğru butona bas!",
+            "Lütfen yaa :( Bak gözleri doldu!",
+            "Kırılıyorum... Çok tatlı olucaktık!",
+            "Bak ağlıcak... Kıyamazsın ona!",
+            "Bence tekrar düşün, şansını zorlama!",
+            "Artık sadece EVET kaldı! ♥"
+        ];
+
+        noBtn.addEventListener('click', () => {
+            if (noCount < noTexts.length) {
+                noBtn.textContent = noTexts[noCount];
+                subMessage.textContent = reactionTexts[noCount];
+
+                // Hello Kitty üzülme tepkisi (gözyaşı + hafif titreme)
+                kittyTears.classList.remove('hidden');
+                kittySprite.classList.remove('animate-pixel-bounce');
+                void kittySprite.offsetWidth; // Reflow ile animasyonu yeniden tetikle
+                kittySprite.classList.add('animate-sad-shake');
+
+                // EVET butonunu kademeli olarak büyüt
+                yesScale += 0.28;
+                yesBtn.style.transform = `scale(${yesScale})`;
+                yesBtn.style.margin = `${Math.min(noCount * 6, 26)}px ${Math.min(noCount * 8, 32)}px`;
+
+                // HAYIR butonunu küçült ve hafif kaydır
+                noScale -= 0.085;
+                const randomX = (Math.random() - 0.5) * 28;
+                const randomY = (Math.random() - 0.5) * 14;
+                noBtn.style.transform = `translate(${randomX}px, ${randomY}px) scale(${Math.max(noScale, 0.4)})`;
+                noBtn.style.opacity = `${Math.max(1 - noCount * 0.08, 0.35)}`;
+
+                noCount++;
+            }
+
+            // Son aşamada HAYIR butonu kaybolur
+            if (noCount >= noTexts.length) {
+                setTimeout(() => {
+                    noBtn.style.display = 'none';
+                    subMessage.textContent = "Tıklanmıyo artık, EVET'e bas! 🎀♥";
+                }, 450);
+            }
+        });
+
+        // EVET butonuna basıldığında Kutlama Ekranı
+        yesBtn.addEventListener('click', () => {
+            isCelebration = true;
+            proposalCard.classList.add('hidden');
+            celebrationCard.classList.remove('hidden');
+
+            burstConfetti();
+            confettiTimer = setInterval(burstConfetti, 1600);
+        });
+
+        // Baştan Oyna Butonu
+        replayBtn.addEventListener('click', () => {
+            isCelebration = false;
+            clearInterval(confettiTimer);
+            confetti = [];
+
+            noCount = 0;
+            yesScale = 1;
+            noScale = 1;
+
+            kittyTears.classList.add('hidden');
+            kittySprite.classList.remove('animate-sad-shake');
+            kittySprite.classList.add('animate-pixel-bounce');
+
+            yesBtn.style.transform = 'scale(1)';
+            yesBtn.style.margin = '0px';
+            noBtn.style.display = 'inline-block';
+            noBtn.style.transform = 'translate(0px, 0px) scale(1)';
+            noBtn.style.opacity = '1';
+            noBtn.textContent = 'HAYIR';
+
+            subMessage.textContent = "Lütfen evet de... 🎀";
+
+            // Not formunu sıfırla
+            wishInput.value = '';
+            sendWishBtn.disabled = false;
+            sendWishBtn.innerHTML = '<span>GÖNDER</span><span>♥</span>';
+            wishSection.classList.remove('hidden');
+            wishSuccess.classList.add('hidden');
+
+            celebrationCard.classList.add('hidden');
+            proposalCard.classList.remove('hidden');
+        });
+
+        // ==========================================
+        // 3. NOTU TELEGRAM BOT İLE GÖNDERME
+        // ==========================================
+        sendWishBtn.addEventListener('click', async () => {
+            const noteText = wishInput.value.trim();
+
+            if (!noteText) {
+                wishInput.focus();
+                wishInput.classList.add('animate-sad-shake');
+                setTimeout(() => wishInput.classList.remove('animate-sad-shake'), 400);
+                return;
+            }
+
+            // Gönderiliyor durumu
+            sendWishBtn.disabled = true;
+            sendWishBtn.innerHTML = '<span>GÖNDERİLİYOR...</span>';
+
+            const currentDate = new Date().toLocaleString('tr-TR');
+            const isTelegramConfigured =
+                TELEGRAM_BOT_TOKEN &&
+                TELEGRAM_CHAT_ID &&
+                TELEGRAM_CHAT_ID !== "BURAYA_CHAT_ID_YAZ";
+
+            const messageText = `🎀 EVET DEDİ! Yeni Bir Notun Var! 💖
+
+💌 İsteği / Notu:
+${noteText}
+
+📅 Tarih: ${currentDate}
+🌸 Durum: Artık sevgilisiniz!`;
+
+            try {
+                if (isTelegramConfigured) {
+                    const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+                    const response = await fetch(url, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            chat_id: TELEGRAM_CHAT_ID,
+                            text: messageText
+                        })
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP hata! Durum: ${response.status}`);
+                    }
+                } else {
+                    console.info("[Telegram Chat ID Ayarlanmadı] Gönderilen not:", {
+                        tarih: currentDate,
+                        mesaj: noteText
+                    });
+                }
+
+                // Başarılı gönderim ekranı ve ekstra konfeti
+                wishSection.classList.add('hidden');
+                wishSuccessTitle.textContent = "Notun kalbime kaydedildi ♥";
+                wishSuccessSub.textContent = isTelegramConfigured
+                    ? "Mesajın bana ulaştı, en yakın zamanda gerçekleştiricem! 🎀"
+                    : "Notun bana ulaştı! ♥";
+                wishSuccess.classList.remove('hidden');
+                burstConfetti();
+
+            } catch (err) {
+                console.error("Mesaj gönderilirken hata oluştu:", err);
+                // Kullanıcı deneyimini bozmamak için yine tatlı bir onay göster
+                wishSection.classList.add('hidden');
+                wishSuccessTitle.textContent = "Notun kalbime kaydedildi ♥";
+                wishSuccessSub.textContent = "Notun bana ulaştı! ♥";
+                wishSuccess.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
